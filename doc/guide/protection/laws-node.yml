@@ -1,0 +1,37 @@
+# The law job for laws that run under node:test. See doc/guide/law-protection.md. Not verified on any host.
+# Copy this file to .github/workflows/laws.yml, and set the branches that receive merges.
+# Install @quodlex/lexlegis as a development dependency first.
+# Keep the command in this file, not in a package.json script. Add no path filter and no condition.
+# Each action is pinned by a commit hash. Check the new version before you change a hash.
+name: laws
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  laws:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: install
+        run: npm ci
+      # Exit code 0: each law passed. 1: a law failed. 2: laws did not run, and no JSON file exists.
+      - name: laws
+        run: npx --no -- lexlegis --runner=node --json=${{ runner.temp }}/lexlegis.json
+      # The report can hold secrets or personal data. Use test data only.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: lexlegis-report
+          path: ${{ runner.temp }}/lexlegis.json
+          if-no-files-found: ignore
+          retention-days: 7

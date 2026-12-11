@@ -1,0 +1,70 @@
+{
+  "name": "@quodlex/lexlegis",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Write laws that must always hold, and search for a sequence of calls that breaks them",
+  "license": "MIT",
+  "author": "Mystery Digital Limited",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/quodlex/lexlegis-typescript.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "lexlegis": "dist/cli/main.js"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/runners/node.d.ts",
+      "default": "./dist/runners/node.js"
+    },
+    "./vitest": {
+      "types": "./dist/runners/vitest.d.ts",
+      "default": "./dist/runners/vitest.js"
+    },
+    "./pg": {
+      "types": "./dist/pg.d.ts",
+      "default": "./dist/pg.js"
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/cli/main.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "node --test \"test/*.test.ts\" \"test/cli/*.test.ts\" \"test/conformance/*.test.ts\"",
+    "test:db": "node --test --test-concurrency=1 \"test/db/*.test.ts\"",
+    "mutate": "scripts/mutate.sh",
+    "pretest": "npm run build",
+    "pretest:db": "npm run build"
+  },
+  "peerDependencies": {
+    "vitest": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vitest": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stryker-mutator/core": "^10.1.1",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "eslint": "^10.16.0",
+    "pg": "8.23.1",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

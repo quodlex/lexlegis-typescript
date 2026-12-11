@@ -1,0 +1,15 @@
+---
+# Codacy analyses the library source, the scripts and the CI files.
+exclude_paths:
+  # Tests and fixture laws. Some fixtures break rules on purpose, as in sonar-project.properties.
+  - "test/**"
+  # Build output, coverage and mutation reports
+  - "dist/**"
+  - "coverage/**"
+  - "reports/**"
+  - "**/*.d.ts"
+  # Documents: PRDs, plans, ADRs and guides follow the house style, not a lint ruleset
+  - "doc/**"
+  - "**/*.md"
+  # Local state of the Codacy CLI
+  - ".codacy/**"

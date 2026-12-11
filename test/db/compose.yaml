@@ -1,0 +1,20 @@
+# PostgreSQL for the database tests (scripts/db-test.sh).
+# The network is internal and no port is published. The password is a throwaway value.
+name: lexlegis-db
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: lexlegis
+      POSTGRES_PASSWORD: lexlegis-throwaway
+      POSTGRES_DB: lexlegis
+    networks: [db]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "lexlegis", "-d", "lexlegis"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+networks:
+  db:
+    name: lexlegis-db
+    internal: true

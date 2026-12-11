@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22", "24", "26"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: install
+        run: scripts/node.sh ${{ matrix.node }} npm ci --no-audit --no-fund
+      - name: typecheck
+        run: scripts/node.sh ${{ matrix.node }} npm run typecheck
+      - name: lint
+        run: scripts/node.sh ${{ matrix.node }} npm run lint
+      # Fixture tests use dist/, so build comes before the tests.
+      - name: build
+        run: scripts/node.sh ${{ matrix.node }} npm run build
+      # The unit tests, and the integration tests and conformance cases under node:test and Vitest.
+      - name: test
+        run: scripts/node.sh ${{ matrix.node }} npm test
+      # The package has no runtime dependency, so any finding there fails. Development tools fail only at high.
+      - name: audit (runtime)
+        run: scripts/node.sh ${{ matrix.node }} npm audit --omit=dev --audit-level=low
+      - name: audit (development)
+        run: scripts/node.sh ${{ matrix.node }} npm audit --audit-level=high
+
+  # The pg adapter against PostgreSQL 18 in docker compose (test/db/compose.yaml). The script removes the server after.
+  db:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22", "24", "26"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: install
+        run: scripts/node.sh ${{ matrix.node }} npm ci --no-audit --no-fund
+      - name: test (database)
+        run: scripts/db-test.sh ${{ matrix.node }}

@@ -1,0 +1,5 @@
+{
+  "name": "fixture-conformance-wallet",
+  "private": true,
+  "type": "module"
+}

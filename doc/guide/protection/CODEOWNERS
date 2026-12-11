@@ -1,0 +1,13 @@
+# Protect the laws. See doc/guide/law-protection.md. Not verified on any host.
+# Add these lines at the end of .github/CODEOWNERS, because a later matching line wins.
+# Replace @your-org/law-approvers with the people or the team who approve law changes. They need write access.
+# Also add each script, setup file or configuration file that the law job, the Vitest configuration or a law reads,
+# such as a Vitest setup file or tsconfig.json.
+/laws/                @your-org/law-approvers
+/package.json         @your-org/law-approvers
+/package-lock.json    @your-org/law-approvers
+/npm-shrinkwrap.json  @your-org/law-approvers
+/.npmrc               @your-org/law-approvers
+/vitest.config.*      @your-org/law-approvers
+/vite.config.*        @your-org/law-approvers
+/.github/             @your-org/law-approvers
