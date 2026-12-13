@@ -1,6 +1,6 @@
 {
   "name": "@quodlex/lexlegis",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "Write laws that must always hold, and search for a sequence of calls that breaks them",
   "license": "MIT",
